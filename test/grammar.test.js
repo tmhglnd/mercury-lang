@@ -36,6 +36,13 @@ test('Parse Numbers', () => {
 	expect(Mercury(code).parseTree.print).toStrictEqual(expected);
 });
 
+test('Parse hexBeat values with a leading digit', () => {
+	const unquoted = Mercury('list bongopattern hexBeat(0000cdef)');
+	const quoted = Mercury("list bongopattern hexBeat('0000cdef')");
+	expect(unquoted.errors).toStrictEqual([]);
+	expect(unquoted.parseTree.variables.bongopattern).toStrictEqual(quoted.parseTree.variables.bongopattern);
+});
+
 test('Parse Notenames', () => {
 	let expected = [ 'a#', 'A', 'b', 'B', 'c1', 'C', 'd', 'Dx', 'e', 'E', 'fbb', 'F5', 'g', 'G2' ];
 

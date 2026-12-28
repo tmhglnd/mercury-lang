@@ -18,6 +18,7 @@ const lexer = moo.compile({
 	
 	//note:		/[a-gA-G](?:[0-9])?(?:#+|b+|x)?/,
 	//number:		/[+-]?(?:[0-9]|[0-9]+)(?:\.[0-9]+)?(?:[eE][-+]?[0-9]+)?\b/,
+	hexNumber:	/[0-9]+[a-fA-F][0-9a-fA-F]*/,
 	number:		/[+-]?(?:[0-9]+)(?:\.[0-9]*)?(?:[eE][-+]?[0-9]+)?/,
 	//hex:		/0x[0-9a-f]+/,
 	
@@ -203,6 +204,9 @@ params ->
 paramElement ->
 	%number
 		{% (d) => { return IR.num(d) } %}
+	|
+	%hexNumber
+		{% (d) => { return { "@string" : d[0].value } } %}
 	|
 	name
 		{% (d) => d[0] %}
