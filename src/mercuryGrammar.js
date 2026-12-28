@@ -21,6 +21,7 @@ const lexer = moo.compile({
 	
 	//note:		/[a-gA-G](?:[0-9])?(?:#+|b+|x)?/,
 	//number:		/[+-]?(?:[0-9]|[0-9]+)(?:\.[0-9]+)?(?:[eE][-+]?[0-9]+)?\b/,
+	hexNumber:	/[0-9]+[a-fA-F][0-9a-fA-F]*/,
 	number:		/[+-]?(?:[0-9]+)(?:\.[0-9]*)?(?:[eE][-+]?[0-9]+)?/,
 	//hex:		/0x[0-9a-f]+/,
 	
@@ -137,6 +138,7 @@ var grammar = {
     {"name": "params", "symbols": ["paramElement"], "postprocess": (d) => [d[0]]},
     {"name": "params", "symbols": ["paramElement", "params"], "postprocess": (d) => [d[0], d[1]].flat(Infinity)},
     {"name": "paramElement", "symbols": [(lexer.has("number") ? {type: "number"} : number)], "postprocess": (d) => { return IR.num(d) }},
+    {"name": "paramElement", "symbols": [(lexer.has("hexNumber") ? {type: "hexNumber"} : hexNumber)], "postprocess": (d) => { return { "@string" : d[0].value } }},
     {"name": "paramElement", "symbols": ["name"], "postprocess": (d) => d[0]},
     {"name": "paramElement", "symbols": ["array"], "postprocess": (d) => d[0]},
     {"name": "paramElement", "symbols": ["function"], "postprocess": (d) => d[0]},
